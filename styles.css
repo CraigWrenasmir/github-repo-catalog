@@ -1,0 +1,276 @@
+:root {
+  color-scheme: light;
+  --bg: #f4efe4;
+  --bg-accent: #e2d4b5;
+  --ink: #1f1d1a;
+  --muted: #6b6256;
+  --card: rgba(255, 251, 243, 0.86);
+  --line: rgba(48, 39, 23, 0.12);
+  --shadow: 0 20px 50px rgba(62, 44, 18, 0.12);
+  --private: #5e2b2b;
+  --public: #21544b;
+  --accent: #8e5d1f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 32%),
+    radial-gradient(circle at top right, rgba(226, 212, 181, 0.9), transparent 24%),
+    linear-gradient(180deg, #f8f4ea 0%, var(--bg) 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(31, 29, 26, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 29, 26, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.42), transparent 85%);
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 72px;
+}
+
+.hero {
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255, 250, 240, 0.94), rgba(239, 229, 207, 0.9));
+  box-shadow: var(--shadow);
+}
+
+.eyebrow,
+.intro,
+.meta-pill,
+.search-label,
+.toggle,
+.repo-meta,
+.repo-summary,
+.repo-topics,
+.repo-path,
+.repo-link {
+  font-family: "IBM Plex Mono", Menlo, monospace;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+}
+
+h1 {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  line-height: 0.94;
+}
+
+.intro {
+  margin: 18px 0 0;
+  max-width: 72ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.search {
+  flex: 1 1 320px;
+  display: grid;
+  gap: 8px;
+}
+
+.search input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.65);
+  font: inherit;
+  color: inherit;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: end;
+}
+
+.toggle {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 0.82rem;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  font-size: 0.8rem;
+}
+
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.repo-card {
+  display: grid;
+  gap: 14px;
+  min-height: 260px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+
+.repo-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.repo-name {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.05;
+}
+
+.repo-badge {
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font: 500 0.72rem/1 "IBM Plex Mono", Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.repo-badge.public {
+  color: var(--public);
+  background: rgba(33, 84, 75, 0.1);
+}
+
+.repo-badge.private {
+  color: var(--private);
+  background: rgba(94, 43, 43, 0.11);
+}
+
+.repo-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.repo-meta span,
+.repo-topics span {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.repo-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 0.72rem/1.4 "IBM Plex Mono", Menlo, monospace;
+  color: var(--accent);
+}
+
+.repo-footer {
+  margin-top: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.repo-link {
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.82rem;
+}
+
+.repo-link:hover {
+  text-decoration: underline;
+}
+
+.repo-path {
+  color: var(--muted);
+  font-size: 0.72rem;
+  word-break: break-all;
+}
+
+.empty-state {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font: 0.92rem/1.6 "IBM Plex Mono", Menlo, monospace;
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 18px;
+    padding-bottom: 40px;
+  }
+
+  .hero {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .repo-grid {
+    grid-template-columns: 1fr;
+  }
+}

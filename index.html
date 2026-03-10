@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craig's GitHub repos in one place.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <p class="eyebrow">Personal index</p>
+      <h1>Craig's GitHub repos in one place.</h1>
+      <p class="intro">A compact catalog of your public repositories, refreshed automatically from GitHub and filled out with local README summaries when available.</p>
+      <div class="toolbar">
+        <label class="search">
+          <span class="search-label">Search</span>
+          <input id="searchInput" type="search" placeholder="Filter by name, summary, topic, language">
+        </label>
+        <div class="toggles">
+          <label class="toggle">
+            <input id="localToggle" type="checkbox">
+            <span>Local clones only</span>
+          </label>
+        </div>
+      </div>
+      <div class="meta-row">
+        <span id="repoCount" class="meta-pill"></span>
+        <span id="updatedStamp" class="meta-pill"></span>
+      </div>
+    </header>
+
+    <main>
+      <section id="repoGrid" class="repo-grid" aria-live="polite"></section>
+      <p id="emptyState" class="empty-state" hidden>No repos match the current filters.</p>
+    </main>
+  </div>
+
+  <script src="./repos-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
