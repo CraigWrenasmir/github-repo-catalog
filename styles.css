@@ -242,6 +242,10 @@ h1 {
   font-size: 0.82rem;
 }
 
+.repo-link-primary {
+  color: var(--accent);
+}
+
 .repo-link:hover {
   text-decoration: underline;
 }

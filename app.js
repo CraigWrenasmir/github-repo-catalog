@@ -23,6 +23,9 @@ function cardTemplate(repo) {
   const topics = (repo.topics || []).slice(0, 4)
     .map((topic) => `<span>${topic}</span>`)
     .join("");
+  const liveLink = repo.liveUrl
+    ? `<a class="repo-link repo-link-primary" href="${repo.liveUrl}" target="_blank" rel="noreferrer">Open live page</a>`
+    : "";
 
   return `
     <article class="repo-card">
@@ -36,10 +39,12 @@ function cardTemplate(repo) {
       <div class="repo-meta">
         ${repo.language ? `<span>${repo.language}</span>` : ""}
         ${repo.isArchived ? "<span>Archived</span>" : ""}
+        ${repo.liveUrl ? "<span>Public page</span>" : ""}
         <span>${relativeDate(repo.updatedAt)}</span>
       </div>
       ${topics ? `<div class="repo-topics">${topics}</div>` : ""}
       <div class="repo-footer">
+        ${liveLink}
         <a class="repo-link" href="${repo.url}" target="_blank" rel="noreferrer">Open on GitHub</a>
         <div class="repo-path">Last updated ${formatter.format(new Date(repo.updatedAt))}</div>
       </div>
@@ -109,6 +114,7 @@ async function loadRepos() {
         name: repo.name,
         summary: repo.description || `${repo.name.replace(/[-_]+/g, " ")} project repository.`,
         url: repo.html_url,
+        liveUrl: resolveLiveUrl(repo),
         isPrivate: false,
         isArchived: repo.archived,
         updatedAt: repo.updated_at,
@@ -129,3 +135,20 @@ async function loadRepos() {
 searchInput.addEventListener("input", render);
 
 loadRepos();
+
+function resolveLiveUrl(repo) {
+  if (repo.homepage) {
+    return repo.homepage;
+  }
+
+  if (!repo.has_pages) {
+    return "";
+  }
+
+  const ownerSlug = owner.toLowerCase();
+  if (repo.name.toLowerCase() === `${ownerSlug}.github.io`) {
+    return `https://${ownerSlug}.github.io/`;
+  }
+
+  return `https://${ownerSlug}.github.io/${repo.name}/`;
+}
