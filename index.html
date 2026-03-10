@@ -14,18 +14,12 @@
     <header class="hero">
       <p class="eyebrow">Personal index</p>
       <h1>Craig's GitHub repos in one place.</h1>
-      <p class="intro">A compact catalog of your public repositories, refreshed automatically from GitHub and filled out with local README summaries when available.</p>
+      <p class="intro">A compact catalog of your public repositories, fetched live from GitHub each time the page loads so the catalog stays current online.</p>
       <div class="toolbar">
         <label class="search">
           <span class="search-label">Search</span>
           <input id="searchInput" type="search" placeholder="Filter by name, summary, topic, language">
         </label>
-        <div class="toggles">
-          <label class="toggle">
-            <input id="localToggle" type="checkbox">
-            <span>Local clones only</span>
-          </label>
-        </div>
       </div>
       <div class="meta-row">
         <span id="repoCount" class="meta-pill"></span>
@@ -39,7 +33,6 @@
     </main>
   </div>
 
-  <script src="./repos-data.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

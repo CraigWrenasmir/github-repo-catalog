@@ -1,7 +1,7 @@
-const repos = Array.isArray(window.REPO_CATALOG) ? window.REPO_CATALOG : [];
+const owner = "CraigWrenasmir";
+let repos = [];
 
 const searchInput = document.querySelector("#searchInput");
-const localToggle = document.querySelector("#localToggle");
 const repoGrid = document.querySelector("#repoGrid");
 const repoCount = document.querySelector("#repoCount");
 const updatedStamp = document.querySelector("#updatedStamp");
@@ -24,10 +24,6 @@ function cardTemplate(repo) {
     .map((topic) => `<span>${topic}</span>`)
     .join("");
 
-  const localPath = repo.localPath
-    ? `<div class="repo-path">${repo.localPath}</div>`
-    : "";
-
   return `
     <article class="repo-card">
       <div class="repo-head">
@@ -46,7 +42,6 @@ function cardTemplate(repo) {
       <div class="repo-footer">
         <a class="repo-link" href="${repo.url}" target="_blank" rel="noreferrer">Open on GitHub</a>
         <div class="repo-path">Last updated ${formatter.format(new Date(repo.updatedAt))}</div>
-        ${localPath}
       </div>
     </article>
   `;
@@ -54,10 +49,8 @@ function cardTemplate(repo) {
 
 function filterRepos() {
   const query = searchInput.value.trim().toLowerCase();
-  const localOnly = localToggle.checked;
 
   return repos.filter((repo) => {
-    if (localOnly && !repo.localPath) return false;
     if (!query) return true;
 
     const haystack = [
@@ -78,13 +71,61 @@ function render() {
   const visibleRepos = filterRepos();
   repoGrid.innerHTML = visibleRepos.map(cardTemplate).join("");
   repoCount.textContent = `${visibleRepos.length} of ${repos.length} repos shown`;
-  updatedStamp.textContent = window.REPO_CATALOG_UPDATED_AT
-    ? `Data refreshed ${formatter.format(new Date(window.REPO_CATALOG_UPDATED_AT))}`
-    : "Data refresh date unavailable";
+  updatedStamp.textContent = "Live data from GitHub";
   emptyState.hidden = visibleRepos.length !== 0;
 }
 
-searchInput.addEventListener("input", render);
-localToggle.addEventListener("change", render);
+async function loadRepos() {
+  repoCount.textContent = "Loading repos...";
+  updatedStamp.textContent = "Fetching from GitHub";
 
-render();
+  try {
+    const headers = {
+      Accept: "application/vnd.github+json",
+    };
+    const allRepos = [];
+
+    for (let page = 1; page <= 10; page += 1) {
+      const url = new URL(`https://api.github.com/users/${owner}/repos`);
+      url.searchParams.set("per_page", "100");
+      url.searchParams.set("page", String(page));
+      url.searchParams.set("sort", "updated");
+      url.searchParams.set("direction", "desc");
+
+      const response = await fetch(url, { headers });
+      if (!response.ok) {
+        throw new Error(`GitHub API returned ${response.status}`);
+      }
+
+      const pageRepos = await response.json();
+      allRepos.push(...pageRepos);
+
+      if (pageRepos.length < 100) break;
+    }
+
+    repos = allRepos
+      .filter((repo) => !repo.fork)
+      .map((repo) => ({
+        name: repo.name,
+        summary: repo.description || `${repo.name.replace(/[-_]+/g, " ")} project repository.`,
+        url: repo.html_url,
+        isPrivate: false,
+        isArchived: repo.archived,
+        updatedAt: repo.updated_at,
+        language: repo.language || "",
+        topics: repo.topics || [],
+      }));
+
+    render();
+  } catch (error) {
+    repoGrid.innerHTML = "";
+    repoCount.textContent = "Could not load repos";
+    updatedStamp.textContent = "GitHub fetch failed";
+    emptyState.hidden = false;
+    emptyState.textContent = `Unable to load repo data right now. ${error.message}`;
+  }
+}
+
+searchInput.addEventListener("input", render);
+
+loadRepos();

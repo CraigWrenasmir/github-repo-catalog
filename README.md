@@ -1,14 +1,7 @@
 # GitHub Repo Catalog
 
-Small webpage that catalogs CraigWrenasmir public GitHub repositories as searchable tiles and is ready for GitHub Pages deployment.
-
-## Refresh the data
-
-```sh
-node scripts/refresh-data.mjs
-```
-
-This uses the public GitHub API by default. In GitHub Actions it can also use `GITHUB_TOKEN` for higher rate limits.
+Small webpage that catalogs CraigWrenasmir public GitHub repositories as searchable tiles.
+It fetches live data from the GitHub API in the browser, so the catalog refreshes automatically on each page load.
 
 ## Open the page
 
@@ -22,4 +15,4 @@ python3 -m http.server 4173
 ## Notes
 
 - The public site lists public repos only.
-- `repos-data.js` is generated and committed so GitHub Pages can serve a static site.
+- No GitHub Actions workflow is required for refresh because the page reads live data directly from GitHub.
